@@ -61,6 +61,18 @@ describe("resolveBundledPluginInstalls", () => {
     }]);
     expect(SELF_HOSTED_AUTO_INSTALL_KEYS).not.toContain("createos");
   });
+  it("resolves the optional Tangle sandbox provider without making it a self-hosted default", () => {
+    expect(resolveBundledPluginInstalls(["tangle"], {
+      catalogRoot: CATALOG_ROOT,
+      env: {},
+      enforceCatalogRoot: true,
+    })).toEqual([{
+      key: "tangle",
+      pluginKey: "paperclip.tangle-sandbox-provider",
+      localPath: path.join(CATALOG_ROOT, "sandbox-providers/tangle"),
+    }]);
+    expect(SELF_HOSTED_AUTO_INSTALL_KEYS).not.toContain("tangle");
+  });
   it("resolves the optional boxd sandbox provider without making it a self-hosted default", () => {
     expect(resolveBundledPluginInstalls(["boxd"], {
       catalogRoot: CATALOG_ROOT,
