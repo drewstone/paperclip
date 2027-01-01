@@ -113,6 +113,11 @@ export const BUNDLED_PLUGIN_CATALOG: readonly BundledPluginCatalogEntry[] = [
     pluginKey: "paperclip.novita-sandbox-provider",
     relativePath: "sandbox-providers/novita",
   },
+  {
+    key: "tangle",
+    pluginKey: "paperclip.tangle-sandbox-provider",
+    relativePath: "sandbox-providers/tangle",
+  },
 ];
 
 /**

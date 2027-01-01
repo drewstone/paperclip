@@ -261,6 +261,18 @@ advertise interactive login, template capture or native file sync. Install the
 built package by local path; its optional managed-image catalog key is `boxd`.
 The package README describes configuration and the opt-in live smoke.
 
+### Tangle sandbox provider
+
+The in-repo [`@paperclipai/plugin-tangle`](../../packages/plugins/sandbox-providers/tangle/README.md)
+package implements the environment lifecycle hooks on Tangle sandboxes through
+the `@tangle-network/sandbox` package. It supports reusable leases: a released
+sandbox is stopped and the next run resumes it with its disk. It also
+implements the stop and inspect hooks, and it bounds a lease with
+`maxLifetimeSeconds` when the host requests an expiry. It does not advertise
+interactive login, template capture or native file sync. Install the built
+package by local path; its optional managed-image catalog key is `tangle`.
+The package README describes configuration and the opt-in live smoke.
+
 ### Worker APIs
 
 Worker:

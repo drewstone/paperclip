@@ -243,6 +243,30 @@ describe("buildPluginWorkerEnv", () => {
   });
 
   it.each([
+    { packagePath: null, packageName: "@paperclipai/plugin-tangle", driverKey: "tangle", allowed: true },
+    { packagePath: "/app/packages/plugins/sandbox-providers/tangle", packageName: "@paperclipai/plugin-tangle", driverKey: "tangle", allowed: true },
+    { packagePath: "/home/operator/plugins/fake-tangle", packageName: "@paperclipai/plugin-tangle", driverKey: "tangle", allowed: false },
+    { packagePath: null, packageName: "@acme/plugin-tangle", driverKey: "tangle", allowed: false },
+    { packagePath: null, packageName: "@paperclipai/plugin-tangle", driverKey: "daytona", allowed: false },
+  ])("confines the Tangle fallback credential to its trusted worker: $packageName / $packagePath / $driverKey", ({ allowed, driverKey, ...installation }) => {
+    const env = buildPluginWorkerEnv({
+      ...installation,
+      manifest: {
+        capabilities: ["environment.drivers.register"],
+        environmentDrivers: [{ driverKey }],
+      },
+      trustedLocalPluginRoots: ["/app/packages/plugins"],
+      instanceInfo,
+      processEnv: { TANGLE_API_KEY: "tangle-token", DAYTONA_API_KEY: "daytona-token" },
+    });
+    expect(env).toEqual({
+      PAPERCLIP_DEPLOYMENT_MODE: "authenticated",
+      PAPERCLIP_DEPLOYMENT_EXPOSURE: "public",
+      ...(allowed ? { TANGLE_API_KEY: "tangle-token" } : {}),
+    });
+  });
+
+  it.each([
     { packagePath: null, packageName: "@paperclipai/plugin-boxd", driverKey: "boxd", allowed: true },
     { packagePath: "/app/packages/plugins/sandbox-providers/boxd", packageName: "@paperclipai/plugin-boxd", driverKey: "boxd", allowed: true },
     { packagePath: "/home/operator/plugins/fake-boxd", packageName: "@paperclipai/plugin-boxd", driverKey: "boxd", allowed: false },
